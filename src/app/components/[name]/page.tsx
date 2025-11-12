@@ -64,11 +64,7 @@ ${component.example.usage}`;
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-semibold tracking-tight">Preview</h2>
           <Button variant="outline" size="sm" asChild>
-            <a
-              href={`https://raw.githubusercontent.com/Blade-Labs/blade-shadcn-ui-components/80b04178b24a4fc967d57d4866979ead9bc3bd94/${component.registry.files[0]}`}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={`https://raw.githubusercontent.com/Blade-Labs/blade-shadcn-ui-components/master/${component.registry.files[0]}`} target="_blank" rel="noreferrer">
               View source
             </a>
           </Button>
