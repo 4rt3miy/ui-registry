@@ -49,7 +49,7 @@ export default function Home() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="https://github.com/4rt3miy/zeroh-ui-reg" target="_blank" rel="noreferrer">
+            <Link href="https://github.com/Blade-Labs/blade-shadcn-ui-components" target="_blank" rel="noreferrer">
               View GitHub repo
             </Link>
           </Button>

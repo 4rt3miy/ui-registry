@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 const componentsJson = `{
   "registries": {
-    "@zeroh": "https://raw.githubusercontent.com/4rt3miy/zeroh-ui-reg/main/registry/{name}.json"
+    "@zeroh": "https://raw.githubusercontent.com/Blade-Labs/blade-shadcn-ui-components/80b04178b24a4fc967d57d4866979ead9bc3bd94/registry/{name}.json"
   }
 }`;
 
