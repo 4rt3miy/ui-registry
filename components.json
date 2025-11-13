@@ -1,6 +1,17 @@
 {
-  "registries": {
-    "@zeroh": "https://raw.githubusercontent.com/Blade-Labs/blade-shadcn-ui-components/master/registry/{name}.json"
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/app/globals.css",
+    "baseColor": "gray",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
   }
 }
 

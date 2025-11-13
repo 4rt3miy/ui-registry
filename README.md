@@ -54,7 +54,7 @@ components.json       # Registry URL mapping (for MCP clients)
 ```json
 {
   "registries": {
-    "@zeroh": "https://raw.githubusercontent.com/Blade-Labs/blade-shadcn-ui-components/master/registry/{name}.json"
+    "@zeroh": "https://blade-labs.github.io/blade-shadcn-ui-components/registry/{name}.json"
   }
 }
 ```
