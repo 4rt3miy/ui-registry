@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentsRegistry } from "./components.config";
 
@@ -9,15 +9,54 @@ async function ensureDirectory(path: string) {
 
 async function generateRegistryFiles() {
   const currentDir = fileURLToPath(new URL(".", import.meta.url));
-  const registryDir = resolve(currentDir, "../../registry");
+  const projectRoot = resolve(currentDir, "../..");
+  const registryDir = resolve(projectRoot, "registry");
   await ensureDirectory(registryDir);
 
   for (const component of componentsRegistry) {
+    // Read actual file contents and embed them in the registry
+    const files = await Promise.all(
+      component.registry.files.map(async (filePath) => {
+        // Resolve file path relative to project root
+        const fullPath = resolve(projectRoot, "src", filePath);
+        
+        // Determine target path for the CLI
+        // Components go to components/ui, lib files go to lib, styles go to styles
+        let target: string;
+        if (filePath.startsWith("components/ui/")) {
+          target = filePath.replace("components/ui/", "");
+        } else if (filePath.startsWith("lib/")) {
+          target = filePath.replace("lib/", "");
+        } else if (filePath.startsWith("styles/")) {
+          target = filePath.replace("styles/", "");
+        } else {
+          target = filePath;
+        }
+        
+        try {
+          const content = await readFile(fullPath, "utf-8");
+          return {
+            type: filePath.endsWith(".css") ? "style" : filePath.endsWith(".ts") || filePath.endsWith(".tsx") ? "component" : "lib",
+            content,
+            target: filePath.endsWith(".css") ? undefined : target, // CSS files are handled differently
+          };
+        } catch (error) {
+          console.warn(`Warning: Could not read file ${fullPath}: ${error}`);
+          // Return placeholder if file doesn't exist
+          return {
+            type: filePath.endsWith(".css") ? "style" : "component",
+            content: `// File not found: ${filePath}`,
+            target: filePath.endsWith(".css") ? undefined : target,
+          };
+        }
+      })
+    );
+
     const payload = {
       name: component.name,
       type: component.registry.type,
-      files: component.registry.files,
-      dependencies: component.registry.dependencies,
+      registryDependencies: component.registry.dependencies || [],
+      files,
       tailwind: component.registry.tailwind ?? false,
       meta: {
         displayName: component.displayName,
