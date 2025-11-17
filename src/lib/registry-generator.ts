@@ -20,18 +20,10 @@ async function generateRegistryFiles() {
         // Resolve file path relative to project root
         const fullPath = resolve(projectRoot, "src", filePath);
         
-        // Determine target path for the CLI
-        // Components go to components/ui, lib files go to lib, styles go to styles
-        let target: string;
-        if (filePath.startsWith("components/ui/")) {
-          target = filePath.replace("components/ui/", "");
-        } else if (filePath.startsWith("lib/")) {
-          target = filePath.replace("lib/", "");
-        } else if (filePath.startsWith("styles/")) {
-          target = filePath.replace("styles/", "");
-        } else {
-          target = filePath;
-        }
+        // Determine full relative path from project root for the CLI
+        // The path should be the full relative path (e.g., "components/ui/button.tsx")
+        // The CLI uses the components alias from components.json to resolve the base directory
+        const relativePath = filePath; // filePath is already in the format "components/ui/button.tsx"
         
         try {
           const content = await readFile(fullPath, "utf-8");
@@ -45,19 +37,31 @@ async function generateRegistryFiles() {
             fileType = "registry:lib";
           }
           
-          return {
+          // Build the file entry - CSS files don't need path, others need full relative path
+          const fileEntry: any = {
             type: fileType,
             content,
-            target: filePath.endsWith(".css") ? undefined : target, // CSS files are handled differently
           };
+          
+          // Only add path for non-CSS files (CSS is handled separately by the CLI)
+          if (!filePath.endsWith(".css")) {
+            fileEntry.path = relativePath;
+          }
+          
+          return fileEntry;
         } catch (error) {
           console.warn(`Warning: Could not read file ${fullPath}: ${error}`);
           // Return placeholder if file doesn't exist
-          return {
+          const fileEntry: any = {
             type: filePath.endsWith(".css") ? "registry:style" : "registry:component",
             content: `// File not found: ${filePath}`,
-            target: filePath.endsWith(".css") ? undefined : target,
           };
+          
+          if (!filePath.endsWith(".css")) {
+            fileEntry.path = relativePath;
+          }
+          
+          return fileEntry;
         }
       })
     );
