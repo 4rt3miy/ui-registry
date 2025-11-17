@@ -37,15 +37,20 @@ async function generateRegistryFiles() {
             fileType = "registry:lib";
           }
           
-          // Build the file entry - CSS files don't need path, others need full relative path
+          // Build the file entry - all files need a path field
           const fileEntry: any = {
             type: fileType,
             content,
+            path: relativePath,
           };
           
-          // Only add path for non-CSS files (CSS is handled separately by the CLI)
-          if (!filePath.endsWith(".css")) {
-            fileEntry.path = relativePath;
+          // For CSS files, the path should point to where styles should be added
+          // If it's the theme CSS, it should be imported into globals.css
+          // For now, we'll use the actual file path, but the CLI may handle CSS differently
+          if (filePath.endsWith(".css")) {
+            // Theme CSS files should be imported into globals.css
+            // The path here is where the file content should be merged/appended
+            fileEntry.path = "src/app/globals.css";
           }
           
           return fileEntry;
@@ -55,11 +60,8 @@ async function generateRegistryFiles() {
           const fileEntry: any = {
             type: filePath.endsWith(".css") ? "registry:style" : "registry:component",
             content: `// File not found: ${filePath}`,
+            path: filePath.endsWith(".css") ? "src/app/globals.css" : relativePath,
           };
-          
-          if (!filePath.endsWith(".css")) {
-            fileEntry.path = relativePath;
-          }
           
           return fileEntry;
         }
