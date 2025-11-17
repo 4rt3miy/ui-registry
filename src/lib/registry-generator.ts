@@ -35,8 +35,18 @@ async function generateRegistryFiles() {
         
         try {
           const content = await readFile(fullPath, "utf-8");
+          // Determine file type with registry: prefix
+          let fileType: string;
+          if (filePath.endsWith(".css")) {
+            fileType = "registry:style";
+          } else if (filePath.endsWith(".ts") || filePath.endsWith(".tsx")) {
+            fileType = "registry:component";
+          } else {
+            fileType = "registry:lib";
+          }
+          
           return {
-            type: filePath.endsWith(".css") ? "style" : filePath.endsWith(".ts") || filePath.endsWith(".tsx") ? "component" : "lib",
+            type: fileType,
             content,
             target: filePath.endsWith(".css") ? undefined : target, // CSS files are handled differently
           };
@@ -44,7 +54,7 @@ async function generateRegistryFiles() {
           console.warn(`Warning: Could not read file ${fullPath}: ${error}`);
           // Return placeholder if file doesn't exist
           return {
-            type: filePath.endsWith(".css") ? "style" : "component",
+            type: filePath.endsWith(".css") ? "registry:style" : "registry:component",
             content: `// File not found: ${filePath}`,
             target: filePath.endsWith(".css") ? undefined : target,
           };
@@ -54,10 +64,10 @@ async function generateRegistryFiles() {
 
     const payload = {
       name: component.name,
-      type: component.registry.type,
+      type: `registry:${component.registry.type}`,
       registryDependencies: component.registry.dependencies || [],
       files,
-      tailwind: component.registry.tailwind ?? false,
+      tailwind: component.registry.tailwind ? {} : undefined,
       meta: {
         displayName: component.displayName,
         description: component.description,
