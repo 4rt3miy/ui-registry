@@ -33,6 +33,12 @@ jobs:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Upgrade npm for trusted publishing
+        run: |
+         npm install -g npm@latest
+         npm -v
+
+          
       - name: Check if version changed
         id: version-check
         run: |
