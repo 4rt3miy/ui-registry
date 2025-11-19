@@ -74,7 +74,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Blade-Labs/blade-shadcn-ui-components"
+    "url": "git+https://github.com/Blade-Labs/blade-shadcn-ui-components.git"
   },
   "homepage": "https://github.com/Blade-Labs/blade-shadcn-ui-components#readme"
 }
