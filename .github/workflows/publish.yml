@@ -50,7 +50,7 @@ jobs:
 
       - name: Publish to npm
         if: steps.version-check.outputs.changed == 'true'
-        run: npm publish --provenance --access restricted
+        run: npm publish --access restricted
 
       - name: Create Git Tag
         if: steps.version-check.outputs.changed == 'true'
