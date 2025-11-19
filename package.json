@@ -9,8 +9,8 @@
     "./components/*": "./src/components/ui/*.tsx"
   },
   "files": [
-    "src/components",
-    "src/lib",
+    "src/components/ui",
+    "src/lib/utils.ts",
     "src/index.ts"
   ],
   "publishConfig": {
