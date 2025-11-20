@@ -41,3 +41,6 @@ export { Textarea } from './components/ui/textarea'
 
 // Export utilities
 export { cn } from './lib/utils'
+
+// Export design tokens
+export { quicksand, geistMono } from './lib/fonts'
