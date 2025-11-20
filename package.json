@@ -1,16 +1,20 @@
 {
   "name": "@bladelabs/ui",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Blade Labs shadcn UI components",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./components/*": "./src/components/ui/*.tsx"
+    "./components/*": "./src/components/ui/*.tsx",
+    "./fonts": "./src/lib/fonts.ts",
+    "./styles": "./src/styles/zeroh-theme.css"
   },
   "files": [
     "src/components/ui",
     "src/lib/utils.ts",
+    "src/lib/fonts.ts",
+    "src/styles/zeroh-theme.css",
     "src/index.ts"
   ],
   "publishConfig": {
