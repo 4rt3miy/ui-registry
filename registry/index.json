@@ -1,0 +1,122 @@
+[
+  {
+    "name": "button",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/button.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "card",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/card.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "checkbox",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/checkbox.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "form",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/form.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "input",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/input.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "input-otp",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/input-otp.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "radio-group",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/radio-group.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "select",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/select.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "slider",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/slider.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "switch",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/switch.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "tabs",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/tabs.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "name": "textarea",
+    "type": "registry:component",
+    "files": [
+      {
+        "path": "components/ui/textarea.tsx",
+        "type": "registry:component"
+      }
+    ]
+  }
+]
