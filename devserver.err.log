@@ -1,0 +1,82 @@
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at eval (webpack-internal:///(rsc)/./src/components/ui/calendar.tsx:9:74)
+    at <unknown> (rsc)/./src/components/ui/calendar.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:743:1)
+    at eval (webpack-internal:///(rsc)/./src/components/previews/CalendarPreview.tsx:7:81)
+    at <unknown> (rsc)/./src/components/previews/CalendarPreview.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:215:1)
+    at eval (webpack-internal:///(rsc)/./src/components/previews/index.ts:13:74)
+    at <unknown> (rsc)/./src/components/previews/index.ts (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:622:1)
+    at eval (webpack-internal:///(rsc)/./src/app/components/[name]/page.tsx:13:78)
+    at <unknown> (rsc)/./src/app/components/[name]/page.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:94:1)
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at eval (webpack-internal:///(rsc)/./src/components/ui/calendar.tsx:9:74)
+    at <unknown> (rsc)/./src/components/ui/calendar.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:743:1)
+    at eval (webpack-internal:///(rsc)/./src/components/previews/CalendarPreview.tsx:7:81)
+    at <unknown> (rsc)/./src/components/previews/CalendarPreview.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:215:1)
+    at eval (webpack-internal:///(rsc)/./src/components/previews/index.ts:13:74)
+    at <unknown> (rsc)/./src/components/previews/index.ts (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:622:1)
+    at eval (webpack-internal:///(rsc)/./src/app/components/[name]/page.tsx:13:78)
+    at <unknown> (rsc)/./src/app/components/[name]/page.tsx (C:\Users\pheeh\Desktop\zeroh-ui-reg\.next\dev\server\app\components\[name]\page.js:94:1) {
+  page: '/components/toggle-group'
+}
+ ⨯ Failed to generate static paths for /components/[name]:
+TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/toggle-group'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/button'
+}
+ ⨯ TypeError: (0 , react__WEBPACK_IMPORTED_MODULE_0__.createContext) is not a function
+    at ignore-listed frames {
+  type: 'TypeError',
+  page: '/components/button'
+}

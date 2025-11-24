@@ -410,7 +410,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["status", "label", "metadata"],
     status: "Stable",
     docsPath: "/components/badge",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "BadgePreview",
     importPath: "@/components/ui/badge",
     example: {
       usage: `<Badge variant="secondary">New</Badge>`,
@@ -429,7 +429,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["form", "a11y", "text"],
     status: "Stable",
     docsPath: "/components/label",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "LabelPreview",
     importPath: "@/components/ui/label",
     example: {
       usage: `<Label htmlFor="email">Email</Label>`,
@@ -449,7 +449,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["collapse", "toggle", "content"],
     status: "Stable",
     docsPath: "/components/accordion",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "AccordionPreview",
     importPath: "@/components/ui/accordion",
     example: {
       usage: `<Accordion type="single" collapsible className="w-full">
@@ -474,7 +474,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["notification", "status", "inline"],
     status: "Stable",
     docsPath: "/components/alert",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "AlertPreview",
     importPath: "@/components/ui/alert",
     example: {
       usage: `<Alert>
@@ -496,7 +496,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["modal", "confirm", "dialog"],
     status: "Stable",
     docsPath: "/components/alert-dialog",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "AlertDialogPreview",
     importPath: "@/components/ui/alert-dialog",
     example: {
       usage: `<AlertDialog>
@@ -524,7 +524,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["media", "responsive", "layout"],
     status: "Stable",
     docsPath: "/components/aspect-ratio",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "AspectRatioPreview",
     importPath: "@/components/ui/aspect-ratio",
     example: {
       usage: `<AspectRatio ratio={16 / 9}>
@@ -546,7 +546,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["user", "profile", "image"],
     status: "Stable",
     docsPath: "/components/avatar",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "AvatarPreview",
     importPath: "@/components/ui/avatar",
     example: {
       usage: `<Avatar>
@@ -569,7 +569,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["navigation", "path", "hierarchy"],
     status: "Stable",
     docsPath: "/components/breadcrumb",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "BreadcrumbPreview",
     importPath: "@/components/ui/breadcrumb",
     example: {
       usage: `<Breadcrumb>
@@ -599,7 +599,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["date", "picker", "scheduling"],
     status: "Stable",
     docsPath: "/components/calendar",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "CalendarPreview",
     importPath: "@/components/ui/calendar",
     example: {
       usage: `<Calendar mode="single" selected={new Date()} onSelect={console.log} className="rounded-md border" />`,
@@ -624,7 +624,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["slides", "media", "gallery"],
     status: "Stable",
     docsPath: "/components/carousel",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "CarouselPreview",
     importPath: "@/components/ui/carousel",
     example: {
       usage: `<Carousel className="w-full">
@@ -656,7 +656,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["toggle", "content", "disclosure"],
     status: "Stable",
     docsPath: "/components/collapsible",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "CollapsiblePreview",
     importPath: "@/components/ui/collapsible",
     example: {
       usage: `<Collapsible>
@@ -679,7 +679,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["search", "palette", "combobox"],
     status: "Stable",
     docsPath: "/components/command",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "CommandPreview",
     importPath: "@/components/ui/command",
     example: {
       usage: `<Command>
@@ -707,7 +707,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["menu", "contextual", "list"],
     status: "Stable",
     docsPath: "/components/context-menu",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ContextMenuPreview",
     importPath: "@/components/ui/context-menu",
     example: {
       usage: `<ContextMenu>
@@ -732,7 +732,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["modal", "overlay", "dialog"],
     status: "Stable",
     docsPath: "/components/dialog",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "DialogPreview",
     importPath: "@/components/ui/dialog",
     example: {
       usage: `<Dialog>
@@ -765,7 +765,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["mobile", "panel", "sheet"],
     status: "Stable",
     docsPath: "/components/drawer",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "DrawerPreview",
     importPath: "@/components/ui/drawer",
     example: {
       usage: `<Drawer>
@@ -793,7 +793,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["menu", "actions", "dropdown"],
     status: "Stable",
     docsPath: "/components/dropdown-menu",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "DropdownMenuPreview",
     importPath: "@/components/ui/dropdown-menu",
     example: {
       usage: `<DropdownMenu>
@@ -823,7 +823,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["hover", "card", "preview"],
     status: "Stable",
     docsPath: "/components/hover-card",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "HoverCardPreview",
     importPath: "@/components/ui/hover-card",
     example: {
       usage: `<HoverCard>
@@ -846,7 +846,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["menu", "commands", "desktop"],
     status: "Stable",
     docsPath: "/components/menubar",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "MenubarPreview",
     importPath: "@/components/ui/menubar",
     example: {
       usage: `<Menubar>
@@ -873,7 +873,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["navigation", "menu", "mega"],
     status: "Stable",
     docsPath: "/components/navigation-menu",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "NavigationMenuPreview",
     importPath: "@/components/ui/navigation-menu",
     example: {
       usage: `<NavigationMenu>
@@ -900,7 +900,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["pagination", "list", "navigation"],
     status: "Stable",
     docsPath: "/components/pagination",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "PaginationPreview",
     importPath: "@/components/ui/pagination",
     example: {
       usage: `<Pagination>
@@ -926,7 +926,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["overlay", "floating", "content"],
     status: "Stable",
     docsPath: "/components/popover",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "PopoverPreview",
     importPath: "@/components/ui/popover",
     example: {
       usage: `<Popover>
@@ -954,7 +954,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["loading", "status", "progress"],
     status: "Stable",
     docsPath: "/components/progress",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ProgressPreview",
     importPath: "@/components/ui/progress",
     example: {
       usage: `<Progress value={33} />`,
@@ -974,7 +974,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["split", "panels", "resize"],
     status: "Stable",
     docsPath: "/components/resizable",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ResizablePreview",
     importPath: "@/components/ui/resizable",
     example: {
       usage: `<ResizablePanelGroup direction="horizontal">
@@ -998,7 +998,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["scroll", "container", "overflow"],
     status: "Stable",
     docsPath: "/components/scroll-area",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ScrollAreaPreview",
     importPath: "@/components/ui/scroll-area",
     example: {
       usage: `<ScrollArea className="h-40 w-48 rounded-md border p-4">Scrollable content</ScrollArea>`,
@@ -1018,7 +1018,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["divider", "layout", "line"],
     status: "Stable",
     docsPath: "/components/separator",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "SeparatorPreview",
     importPath: "@/components/ui/separator",
     example: {
       usage: `<Separator className="my-4" />`,
@@ -1038,7 +1038,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["overlay", "panel", "drawer"],
     status: "Stable",
     docsPath: "/components/sheet",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "SheetPreview",
     importPath: "@/components/ui/sheet",
     example: {
       usage: `<Sheet>
@@ -1071,7 +1071,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["loading", "placeholder", "state"],
     status: "Stable",
     docsPath: "/components/skeleton",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "SkeletonPreview",
     importPath: "@/components/ui/skeleton",
     example: {
       usage: `<Skeleton className="h-8 w-full" />`,
@@ -1090,7 +1090,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["data", "table", "layout"],
     status: "Stable",
     docsPath: "/components/table",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "TablePreview",
     importPath: "@/components/ui/table",
     example: {
       usage: `<Table>
@@ -1122,7 +1122,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["toast", "notification", "overlay"],
     status: "Stable",
     docsPath: "/components/toast",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ToastPreview",
     importPath: "@/components/ui/sonner",
     example: {
       usage: `<Toaster />\ntoast.success("Saved");`,
@@ -1142,7 +1142,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["toggle", "button", "state"],
     status: "Stable",
     docsPath: "/components/toggle",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "TogglePreview",
     importPath: "@/components/ui/toggle",
     example: {
       usage: `<Toggle aria-label="Toggle italic">T</Toggle>`,
@@ -1162,7 +1162,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["toggle", "group", "selection"],
     status: "Stable",
     docsPath: "/components/toggle-group",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "ToggleGroupPreview",
     importPath: "@/components/ui/toggle-group",
     example: {
       usage: `<ToggleGroup type="multiple">
@@ -1190,7 +1190,7 @@ export const componentsRegistry: ComponentMeta[] = [
     tags: ["hint", "overlay", "help"],
     status: "Stable",
     docsPath: "/components/tooltip",
-    previewComponent: "PlaceholderPreview",
+    previewComponent: "TooltipPreview",
     importPath: "@/components/ui/tooltip",
     example: {
       usage: `<TooltipProvider>
