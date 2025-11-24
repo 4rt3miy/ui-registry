@@ -5,6 +5,7 @@ import CheckboxPreview from "./CheckboxPreview";
 import FormPreview from "./FormPreview";
 import InputPreview from "./InputPreview";
 import InputOtpPreview from "./InputOtpPreview";
+import PlaceholderPreview from "./PlaceholderPreview";
 import RadioGroupPreview from "./RadioGroupPreview";
 import SelectPreview from "./SelectPreview";
 import SliderPreview from "./SliderPreview";
@@ -19,6 +20,7 @@ export const previewRegistry: Record<string, ComponentType> = {
   CardPreview,
   CheckboxPreview,
   FormPreview,
+  PlaceholderPreview,
   RadioGroupPreview,
   SelectPreview,
   SliderPreview,
@@ -26,4 +28,3 @@ export const previewRegistry: Record<string, ComponentType> = {
   TabsPreview,
   TextareaPreview,
 };
-

@@ -1,0 +1,36 @@
+{
+  "name": "alert-dialog",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@radix-ui/react-alert-dialog"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport * as AlertDialogPrimitive from \"@radix-ui/react-alert-dialog\";\nimport { cn } from \"@/lib/utils\";\n\nconst AlertDialog = AlertDialogPrimitive.Root;\nconst AlertDialogTrigger = AlertDialogPrimitive.Trigger;\nconst AlertDialogPortal = AlertDialogPrimitive.Portal;\nconst AlertDialogOverlay = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Overlay>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPrimitive.Overlay\n    ref={ref}\n    className={cn(\n      \"fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in\",\n      className\n    )}\n    {...props}\n  />\n));\nAlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName;\n\nconst AlertDialogContent = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPortal>\n    <AlertDialogOverlay />\n    <AlertDialogPrimitive.Content\n      ref={ref}\n      className={cn(\n        \"fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg\",\n        className\n      )}\n      {...props}\n    />\n  </AlertDialogPortal>\n));\nAlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName;\n\nconst AlertDialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (\n  <div className={cn(\"flex flex-col space-y-2 text-center sm:text-left\", className)} {...props} />\n);\nAlertDialogHeader.displayName = \"AlertDialogHeader\";\n\nconst AlertDialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (\n  <div className={cn(\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\", className)} {...props} />\n);\nAlertDialogFooter.displayName = \"AlertDialogFooter\";\n\nconst AlertDialogTitle = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Title>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPrimitive.Title ref={ref} className={cn(\"text-lg font-semibold\", className)} {...props} />\n));\nAlertDialogTitle.displayName = AlertDialogPrimitive.Title.displayName;\n\nconst AlertDialogDescription = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Description>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPrimitive.Description ref={ref} className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n));\nAlertDialogDescription.displayName = AlertDialogPrimitive.Description.displayName;\n\nconst AlertDialogAction = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Action>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPrimitive.Action ref={ref} className={cn(\"inline-flex justify-center\", className)} {...props} />\n));\nAlertDialogAction.displayName = AlertDialogPrimitive.Action.displayName;\n\nconst AlertDialogCancel = React.forwardRef<\n  React.ElementRef<typeof AlertDialogPrimitive.Cancel>,\n  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Cancel>\n>(({ className, ...props }, ref) => (\n  <AlertDialogPrimitive.Cancel ref={ref} className={cn(\"inline-flex justify-center\", className)} {...props} />\n));\nAlertDialogCancel.displayName = AlertDialogPrimitive.Cancel.displayName;\n\nexport {\n  AlertDialog,\n  AlertDialogPortal,\n  AlertDialogOverlay,\n  AlertDialogTrigger,\n  AlertDialogContent,\n  AlertDialogHeader,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogDescription,\n  AlertDialogAction,\n  AlertDialogCancel,\n};\n",
+      "path": "components/ui/alert-dialog.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    },
+    {
+      "type": "registry:style",
+      "content": ":root {\r\n  --background: 0 0% 100%;\r\n  --foreground: 225 16% 12%;\r\n  --muted: 144 33% 96%;\r\n  --muted-foreground: 155 12% 36%;\r\n  --popover: 0 0% 100%;\r\n  --popover-foreground: 225 16% 12%;\r\n  --card: 0 0% 100%;\r\n  --card-foreground: 225 16% 12%;\r\n  --border: 145 32% 88%;\r\n  --input: 145 32% 88%;\r\n  --primary: 147 91% 33%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 148 46% 90%;\r\n  --secondary-foreground: 147 40% 20%;\r\n  --accent: 156 44% 92%;\r\n  --accent-foreground: 158 32% 24%;\r\n  --destructive: 0 84% 60%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 91% 33%;\r\n  --radius: 0.85rem;\r\n}\r\n\r\n.dark {\r\n  --background: 156 42% 6%;\r\n  --foreground: 148 45% 92%;\r\n  --muted: 157 28% 14%;\r\n  --muted-foreground: 150 22% 70%;\r\n  --popover: 156 42% 6%;\r\n  --popover-foreground: 148 45% 92%;\r\n  --card: 156 42% 6%;\r\n  --card-foreground: 148 45% 92%;\r\n  --border: 158 24% 22%;\r\n  --input: 158 24% 22%;\r\n  --primary: 147 69% 45%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 158 30% 20%;\r\n  --secondary-foreground: 147 45% 92%;\r\n  --accent: 157 28% 18%;\r\n  --accent-foreground: 148 45% 92%;\r\n  --destructive: 0 62.8% 30.6%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 69% 45%;\r\n}\r\n\r\nbody {\r\n  font-family: var(--font-quicksand);\r\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\r\n}\r\n\r\n\r\n",
+      "path": "src/app/globals.css"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Alert Dialog",
+    "description": "Destructive or high-impact confirmation modal.",
+    "category": "Overlays",
+    "tags": [
+      "modal",
+      "confirm",
+      "dialog"
+    ],
+    "status": "Stable"
+  }
+}

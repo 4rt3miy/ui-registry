@@ -19,7 +19,7 @@
     },
     {
       "type": "registry:component",
-      "content": "import * as React from \"react\";\r\nimport { Slot } from \"@radix-ui/react-slot\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst labelVariants = cva(\r\n  \"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\",\r\n);\r\n\r\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement>, VariantProps<typeof labelVariants> {\r\n  asChild?: boolean;\r\n}\r\n\r\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\r\n  ({ className, variant, asChild = false, ...props }, ref) => {\r\n    const Comp = asChild ? Slot : \"label\";\r\n    return <Comp className={cn(labelVariants({ variant }), className)} ref={ref} {...props} />;\r\n  },\r\n);\r\nLabel.displayName = \"Label\";\r\n\r\n\r\n\r\n",
+      "content": "import * as React from \"react\";\r\nimport { Slot } from \"@radix-ui/react-slot\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  asChild?: boolean;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(({ className, asChild = false, ...props }, ref) => {\n  const Comp = asChild ? Slot : \"label\";\n  return (\n    <Comp\n      className={cn(\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\", className)}\n      ref={ref}\n      {...props}\n    />\n  );\n});\nLabel.displayName = \"Label\";\n\r\n\r\n\r\n",
       "path": "components/ui/label.tsx"
     },
     {

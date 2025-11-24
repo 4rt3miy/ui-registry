@@ -1,0 +1,43 @@
+{
+  "name": "calendar",
+  "type": "registry:component",
+  "registryDependencies": [
+    "react-day-picker",
+    "date-fns",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\nimport { DayPicker } from \"react-day-picker\";\n\nimport { cn } from \"@/lib/utils\";\nimport { buttonVariants } from \"@/components/ui/button\";\n\nexport type CalendarProps = React.ComponentProps<typeof DayPicker>;\n\nexport function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {\n  return (\n    <DayPicker\n      showOutsideDays={showOutsideDays}\n      className={cn(\"p-3\", className)}\n      classNames={{\n        months: \"flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0\",\n        month: \"space-y-4\",\n        caption: \"flex justify-center pt-1 relative items-center\",\n        caption_label: \"text-sm font-medium\",\n        nav: \"space-x-1 flex items-center\",\n        nav_button: cn(\n          buttonVariants({ variant: \"outline\" }),\n          \"h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100\"\n        ),\n        nav_button_previous: \"absolute left-1\",\n        nav_button_next: \"absolute right-1\",\n        table: \"w-full border-collapse space-y-1\",\n        head_row: \"flex\",\n        head_cell: \"text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]\",\n        row: \"flex w-full mt-2\",\n        cell: \"h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:text-muted-foreground [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20\",\n        day: cn(\n          buttonVariants({ variant: \"ghost\" }),\n          \"h-9 w-9 p-0 font-normal aria-selected:opacity-100\"\n        ),\n        day_range_end: \"day-range-end\",\n        day_selected: \"bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground\",\n        day_today: \"bg-accent text-accent-foreground\",\n        day_outside: \"day-outside text-muted-foreground opacity-50\",\n        day_disabled: \"text-muted-foreground opacity-50\",\n        day_range_middle: \"aria-selected:bg-accent aria-selected:text-accent-foreground\",\n        day_hidden: \"invisible\",\n        ...classNames,\n      }}\n      {...props}\n    />\n  );\n}\n",
+      "path": "components/ui/calendar.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\r\nimport { Slot } from \"@radix-ui/react-slot\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst buttonVariants = cva(\r\n  \"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50\",\r\n  {\r\n    variants: {\r\n      variant: {\r\n        default: \"bg-primary text-primary-foreground shadow hover:bg-primary/90\",\r\n        secondary: \"bg-secondary text-secondary-foreground hover:bg-secondary/80\",\r\n        outline: \"border border-input bg-background hover:bg-accent hover:text-accent-foreground\",\r\n        ghost: \"hover:bg-accent hover:text-accent-foreground\",\r\n        link: \"text-primary underline-offset-4 hover:underline\",\r\n        destructive: \"bg-destructive text-destructive-foreground hover:bg-destructive/90\",\r\n      },\r\n      size: {\r\n        default: \"h-10 px-4 py-2\",\r\n        sm: \"h-9 rounded-md px-3\",\r\n        lg: \"h-11 rounded-md px-8\",\r\n        icon: \"h-10 w-10\",\r\n      },\r\n    },\r\n    defaultVariants: {\r\n      variant: \"default\",\r\n      size: \"default\",\r\n    },\r\n  },\r\n);\r\n\r\nexport interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {\r\n  asChild?: boolean;\r\n}\r\n\r\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\r\n  ({ className, variant, size, asChild = false, ...props }, ref) => {\r\n    const Component = asChild ? Slot : \"button\";\r\n    return (\r\n      <Component className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />\r\n    );\r\n  },\r\n);\r\nButton.displayName = \"Button\";\r\n\r\nexport { buttonVariants };\r\n\r\n",
+      "path": "components/ui/button.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    },
+    {
+      "type": "registry:style",
+      "content": ":root {\r\n  --background: 0 0% 100%;\r\n  --foreground: 225 16% 12%;\r\n  --muted: 144 33% 96%;\r\n  --muted-foreground: 155 12% 36%;\r\n  --popover: 0 0% 100%;\r\n  --popover-foreground: 225 16% 12%;\r\n  --card: 0 0% 100%;\r\n  --card-foreground: 225 16% 12%;\r\n  --border: 145 32% 88%;\r\n  --input: 145 32% 88%;\r\n  --primary: 147 91% 33%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 148 46% 90%;\r\n  --secondary-foreground: 147 40% 20%;\r\n  --accent: 156 44% 92%;\r\n  --accent-foreground: 158 32% 24%;\r\n  --destructive: 0 84% 60%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 91% 33%;\r\n  --radius: 0.85rem;\r\n}\r\n\r\n.dark {\r\n  --background: 156 42% 6%;\r\n  --foreground: 148 45% 92%;\r\n  --muted: 157 28% 14%;\r\n  --muted-foreground: 150 22% 70%;\r\n  --popover: 156 42% 6%;\r\n  --popover-foreground: 148 45% 92%;\r\n  --card: 156 42% 6%;\r\n  --card-foreground: 148 45% 92%;\r\n  --border: 158 24% 22%;\r\n  --input: 158 24% 22%;\r\n  --primary: 147 69% 45%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 158 30% 20%;\r\n  --secondary-foreground: 147 45% 92%;\r\n  --accent: 157 28% 18%;\r\n  --accent-foreground: 148 45% 92%;\r\n  --destructive: 0 62.8% 30.6%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 69% 45%;\r\n}\r\n\r\nbody {\r\n  font-family: var(--font-quicksand);\r\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\r\n}\r\n\r\n\r\n",
+      "path": "src/app/globals.css"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Calendar",
+    "description": "Day picker component built on react-day-picker.",
+    "category": "Data Display",
+    "tags": [
+      "date",
+      "picker",
+      "scheduling"
+    ],
+    "status": "Stable"
+  }
+}

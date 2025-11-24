@@ -1,0 +1,34 @@
+{
+  "name": "alert",
+  "type": "registry:component",
+  "registryDependencies": [],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst alertVariants = cva(\n  \"relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-background text-foreground\",\n        destructive: \"border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n);\n\nconst Alert = React.forwardRef<\n  HTMLDivElement,\n  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>\n>(({ className, variant, ...props }, ref) => (\n  <div ref={ref} role=\"alert\" className={cn(alertVariants({ variant }), className)} {...props} />\n));\nAlert.displayName = \"Alert\";\n\nconst AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(\n  ({ className, ...props }, ref) => (\n    <h5 ref={ref} className={cn(\"mb-1 font-medium leading-none tracking-tight\", className)} {...props} />\n  )\n);\nAlertTitle.displayName = \"AlertTitle\";\n\nconst AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(\n  ({ className, ...props }, ref) => (\n    <div ref={ref} className={cn(\"text-sm [&_p]:leading-relaxed\", className)} {...props} />\n  )\n);\nAlertDescription.displayName = \"AlertDescription\";\n\nexport { Alert, AlertTitle, AlertDescription };\n",
+      "path": "components/ui/alert.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    },
+    {
+      "type": "registry:style",
+      "content": ":root {\r\n  --background: 0 0% 100%;\r\n  --foreground: 225 16% 12%;\r\n  --muted: 144 33% 96%;\r\n  --muted-foreground: 155 12% 36%;\r\n  --popover: 0 0% 100%;\r\n  --popover-foreground: 225 16% 12%;\r\n  --card: 0 0% 100%;\r\n  --card-foreground: 225 16% 12%;\r\n  --border: 145 32% 88%;\r\n  --input: 145 32% 88%;\r\n  --primary: 147 91% 33%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 148 46% 90%;\r\n  --secondary-foreground: 147 40% 20%;\r\n  --accent: 156 44% 92%;\r\n  --accent-foreground: 158 32% 24%;\r\n  --destructive: 0 84% 60%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 91% 33%;\r\n  --radius: 0.85rem;\r\n}\r\n\r\n.dark {\r\n  --background: 156 42% 6%;\r\n  --foreground: 148 45% 92%;\r\n  --muted: 157 28% 14%;\r\n  --muted-foreground: 150 22% 70%;\r\n  --popover: 156 42% 6%;\r\n  --popover-foreground: 148 45% 92%;\r\n  --card: 156 42% 6%;\r\n  --card-foreground: 148 45% 92%;\r\n  --border: 158 24% 22%;\r\n  --input: 158 24% 22%;\r\n  --primary: 147 69% 45%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 158 30% 20%;\r\n  --secondary-foreground: 147 45% 92%;\r\n  --accent: 157 28% 18%;\r\n  --accent-foreground: 148 45% 92%;\r\n  --destructive: 0 62.8% 30.6%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 69% 45%;\r\n}\r\n\r\nbody {\r\n  font-family: var(--font-quicksand);\r\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\r\n}\r\n\r\n\r\n",
+      "path": "src/app/globals.css"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Alert",
+    "description": "Banner for surface-level notifications and callouts.",
+    "category": "Feedback",
+    "tags": [
+      "notification",
+      "status",
+      "inline"
+    ],
+    "status": "Stable"
+  }
+}

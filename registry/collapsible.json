@@ -1,0 +1,26 @@
+{
+  "name": "collapsible",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@radix-ui/react-collapsible"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport * as CollapsiblePrimitive from \"@radix-ui/react-collapsible\";\n\nconst Collapsible = CollapsiblePrimitive.Root;\nconst CollapsibleTrigger = CollapsiblePrimitive.Trigger;\nconst CollapsibleContent = CollapsiblePrimitive.Content;\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent };\n",
+      "path": "components/ui/collapsible.tsx"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Collapsible",
+    "description": "Primitive for showing and hiding content vertically.",
+    "category": "Data Display",
+    "tags": [
+      "toggle",
+      "content",
+      "disclosure"
+    ],
+    "status": "Stable"
+  }
+}

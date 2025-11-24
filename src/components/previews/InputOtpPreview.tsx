@@ -4,7 +4,7 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/comp
 export default function InputOtpPreview() {
   return (
     <div className="flex flex-col gap-4">
-      <InputOTP maxLength={6} value="937210" onChange={() => {}}>
+      <InputOTP maxLength={6} defaultValue="937210">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />

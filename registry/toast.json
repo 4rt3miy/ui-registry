@@ -1,0 +1,26 @@
+{
+  "name": "toast",
+  "type": "registry:utility",
+  "registryDependencies": [
+    "sonner"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import { Toaster as Sonner, toast } from \"sonner\";\n\ntype ToasterProps = React.ComponentProps<typeof Sonner>;\n\nexport { toast };\n\nexport function Toaster(props: ToasterProps) {\n  return <Sonner richColors theme=\"system\" position=\"top-right\" {...props} />;\n}\n",
+      "path": "components/ui/sonner.tsx"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Toast",
+    "description": "Sonner-based toast notifications with rich colors.",
+    "category": "Feedback",
+    "tags": [
+      "toast",
+      "notification",
+      "overlay"
+    ],
+    "status": "Stable"
+  }
+}

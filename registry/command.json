@@ -1,0 +1,37 @@
+{
+  "name": "command",
+  "type": "registry:component",
+  "registryDependencies": [
+    "cmdk",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { Search } from \"lucide-react\";\nimport { Command as CommandPrimitive } from \"cmdk\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst Command = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive\n    ref={ref}\n    className={cn(\n      \"flex h-full w-full flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground\",\n      className\n    )}\n    {...props}\n  />\n));\nCommand.displayName = CommandPrimitive.displayName;\n\nconst CommandInput = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.Input>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>\n>(({ className, ...props }, ref) => (\n  <div className=\"flex items-center border-b px-3\" cmdk-input-wrapper=\"\">\n    <Search className=\"mr-2 h-4 w-4 shrink-0 opacity-50\" />\n    <CommandPrimitive.Input\n      ref={ref}\n      className={cn(\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground\", className)}\n      {...props}\n    />\n  </div>\n));\nCommandInput.displayName = CommandPrimitive.Input.displayName;\n\nconst CommandList = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.List>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive.List\n    ref={ref}\n    className={cn(\"max-h-[350px] overflow-y-auto overflow-x-hidden\", className)}\n    {...props}\n  />\n));\nCommandList.displayName = CommandPrimitive.List.displayName;\n\nconst CommandEmpty = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.Empty>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive.Empty ref={ref} className={cn(\"py-6 text-center text-sm\", className)} {...props} />\n));\nCommandEmpty.displayName = CommandPrimitive.Empty.displayName;\n\nconst CommandGroup = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.Group>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive.Group\n    ref={ref}\n    className={cn(\"overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground\", className)}\n    {...props}\n  />\n));\nCommandGroup.displayName = CommandPrimitive.Group.displayName;\n\nconst CommandSeparator = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.Separator>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive.Separator ref={ref} className={cn(\"mx-1 h-px bg-border\", className)} {...props} />\n));\nCommandSeparator.displayName = CommandPrimitive.Separator.displayName;\n\nconst CommandItem = React.forwardRef<\n  React.ElementRef<typeof CommandPrimitive.Item>,\n  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>\n>(({ className, ...props }, ref) => (\n  <CommandPrimitive.Item\n    ref={ref}\n    className={cn(\n      \"relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50\",\n      className\n    )}\n    {...props}\n  />\n));\nCommandItem.displayName = CommandPrimitive.Item.displayName;\n\nconst CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (\n  <span className={cn(\"ml-auto text-xs tracking-widest text-muted-foreground\", className)} {...props} />\n);\nCommandShortcut.displayName = \"CommandShortcut\";\n\nexport {\n  Command,\n  CommandInput,\n  CommandList,\n  CommandEmpty,\n  CommandGroup,\n  CommandItem,\n  CommandShortcut,\n  CommandSeparator,\n};\n",
+      "path": "components/ui/command.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    },
+    {
+      "type": "registry:style",
+      "content": ":root {\r\n  --background: 0 0% 100%;\r\n  --foreground: 225 16% 12%;\r\n  --muted: 144 33% 96%;\r\n  --muted-foreground: 155 12% 36%;\r\n  --popover: 0 0% 100%;\r\n  --popover-foreground: 225 16% 12%;\r\n  --card: 0 0% 100%;\r\n  --card-foreground: 225 16% 12%;\r\n  --border: 145 32% 88%;\r\n  --input: 145 32% 88%;\r\n  --primary: 147 91% 33%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 148 46% 90%;\r\n  --secondary-foreground: 147 40% 20%;\r\n  --accent: 156 44% 92%;\r\n  --accent-foreground: 158 32% 24%;\r\n  --destructive: 0 84% 60%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 91% 33%;\r\n  --radius: 0.85rem;\r\n}\r\n\r\n.dark {\r\n  --background: 156 42% 6%;\r\n  --foreground: 148 45% 92%;\r\n  --muted: 157 28% 14%;\r\n  --muted-foreground: 150 22% 70%;\r\n  --popover: 156 42% 6%;\r\n  --popover-foreground: 148 45% 92%;\r\n  --card: 156 42% 6%;\r\n  --card-foreground: 148 45% 92%;\r\n  --border: 158 24% 22%;\r\n  --input: 158 24% 22%;\r\n  --primary: 147 69% 45%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 158 30% 20%;\r\n  --secondary-foreground: 147 45% 92%;\r\n  --accent: 157 28% 18%;\r\n  --accent-foreground: 148 45% 92%;\r\n  --destructive: 0 62.8% 30.6%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 69% 45%;\r\n}\r\n\r\nbody {\r\n  font-family: var(--font-quicksand);\r\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\r\n}\r\n\r\n\r\n",
+      "path": "src/app/globals.css"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Command",
+    "description": "Command palette / combobox component powered by cmdk.",
+    "category": "Navigation",
+    "tags": [
+      "search",
+      "palette",
+      "combobox"
+    ],
+    "status": "Stable"
+  }
+}

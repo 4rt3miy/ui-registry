@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email address."),
-  marketing: z.boolean().default(true),
+  marketing: z.boolean(),
 });
 
 export default function FormPreview() {
