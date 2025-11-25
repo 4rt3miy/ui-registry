@@ -60,3 +60,12 @@ components.json       # Registry URL mapping (for MCP clients)
 ```
 
 Now MCP-enabled editors (Cursor, VS Code, Codex) can browse and install ZeroH UI components by namespace, e.g. `@zeroh/button`.
+
+### Registry index location (MCP enumeration)
+
+The registry generator emits two index files to satisfy shadcn MCP expectations:
+
+- `https://blade-labs.github.io/blade-shadcn-ui-components/registry.json` (root-level, flat array of component entries)
+- `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json` (same content under the `registry/` folder)
+
+Most MCP clients look for the root index. Make sure your published site serves the root `registry.json`, then restart the shadcn MCP server so it enumerates `@zeroh` correctly.

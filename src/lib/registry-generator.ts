@@ -12,10 +12,9 @@ async function generateRegistryFiles() {
   const projectRoot = resolve(currentDir, "../..");
   const registryDir = resolve(projectRoot, "registry");
   await ensureDirectory(registryDir);
-  const indexComponents: string[] = [];
+  const indexEntries: any[] = [];
 
   for (const component of componentsRegistry) {
-    indexComponents.push(component.name);
     // Read actual file contents and embed them in the registry
     const files = await Promise.all(
       component.registry.files.map(async (filePath) => {
@@ -85,30 +84,24 @@ async function generateRegistryFiles() {
       },
     };
 
+    // Collect entry for the index (same shape as individual component payloads)
+    indexEntries.push(payload);
+
     const filepath = resolve(registryDir, `${component.name}.json`);
     await writeFile(filepath, `${JSON.stringify(payload, null, 2)}\n`);
     console.log(`Generated ${filepath}`);
   }
 
-  // Emit registry index for MCP consumers to discover available components
-  const indexPayload = {
-    registries: {
-      "@zeroh": {
-        name: "@zeroh",
-        description: "ZeroH UI shadcn registry",
-        version: "1.0.0",
-        components: indexComponents.sort(),
-      },
-    },
-  };
+  // Emit registry index for MCP consumers: flat array of component objects
+  const indexJson = `${JSON.stringify(indexEntries, null, 2)}\n`;
 
   const indexPath = resolve(registryDir, "registry.json");
-  await writeFile(indexPath, `${JSON.stringify(indexPayload, null, 2)}\n`);
+  await writeFile(indexPath, indexJson);
   console.log(`Generated ${indexPath}`);
 
   // Also emit a root-level registry.json for hosts expecting the index at site root
   const rootIndexPath = resolve(projectRoot, "registry.json");
-  await writeFile(rootIndexPath, `${JSON.stringify(indexPayload, null, 2)}\n`);
+  await writeFile(rootIndexPath, indexJson);
   console.log(`Generated ${rootIndexPath}`);
 }
 
