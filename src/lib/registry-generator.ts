@@ -105,6 +105,11 @@ async function generateRegistryFiles() {
   const indexPath = resolve(registryDir, "registry.json");
   await writeFile(indexPath, `${JSON.stringify(indexPayload, null, 2)}\n`);
   console.log(`Generated ${indexPath}`);
+
+  // Also emit a root-level registry.json for hosts expecting the index at site root
+  const rootIndexPath = resolve(projectRoot, "registry.json");
+  await writeFile(rootIndexPath, `${JSON.stringify(indexPayload, null, 2)}\n`);
+  console.log(`Generated ${rootIndexPath}`);
 }
 
 generateRegistryFiles().catch((error) => {
