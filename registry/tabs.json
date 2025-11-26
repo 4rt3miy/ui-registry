@@ -14,16 +14,6 @@
       "type": "registry:component",
       "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
       "path": "lib/utils.ts"
-    },
-    {
-      "type": "registry:component",
-      "content": "import { Geist_Mono, Quicksand } from \"next/font/google\";\r\n\r\nexport const quicksand = Quicksand({\r\n  subsets: [\"latin\"],\r\n  weight: [\"400\", \"500\", \"600\", \"700\"],\r\n  variable: \"--font-quicksand\",\r\n  display: \"swap\",\r\n});\r\n\r\nexport const geistMono = Geist_Mono({\r\n  subsets: [\"latin\"],\r\n  weight: [\"400\", \"500\", \"600\", \"700\"],\r\n  variable: \"--font-geist-mono\",\r\n  display: \"swap\",\r\n});\r\n\r\n\r\n",
-      "path": "lib/fonts.ts"
-    },
-    {
-      "type": "registry:style",
-      "content": ":root {\r\n  --background: 0 0% 100%;\r\n  --foreground: 225 16% 12%;\r\n  --muted: 144 33% 96%;\r\n  --muted-foreground: 155 12% 36%;\r\n  --popover: 0 0% 100%;\r\n  --popover-foreground: 225 16% 12%;\r\n  --card: 0 0% 100%;\r\n  --card-foreground: 225 16% 12%;\r\n  --border: 145 32% 88%;\r\n  --input: 145 32% 88%;\r\n  --primary: 147 91% 33%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 148 46% 90%;\r\n  --secondary-foreground: 147 40% 20%;\r\n  --accent: 156 44% 92%;\r\n  --accent-foreground: 158 32% 24%;\r\n  --destructive: 0 84% 60%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 91% 33%;\r\n  --radius: 0.85rem;\r\n}\r\n\r\n.dark {\r\n  --background: 156 42% 6%;\r\n  --foreground: 148 45% 92%;\r\n  --muted: 157 28% 14%;\r\n  --muted-foreground: 150 22% 70%;\r\n  --popover: 156 42% 6%;\r\n  --popover-foreground: 148 45% 92%;\r\n  --card: 156 42% 6%;\r\n  --card-foreground: 148 45% 92%;\r\n  --border: 158 24% 22%;\r\n  --input: 158 24% 22%;\r\n  --primary: 147 69% 45%;\r\n  --primary-foreground: 144 100% 96%;\r\n  --secondary: 158 30% 20%;\r\n  --secondary-foreground: 147 45% 92%;\r\n  --accent: 157 28% 18%;\r\n  --accent-foreground: 148 45% 92%;\r\n  --destructive: 0 62.8% 30.6%;\r\n  --destructive-foreground: 210 40% 98%;\r\n  --ring: 147 69% 45%;\r\n}\r\n\r\nbody {\r\n  font-family: var(--font-quicksand);\r\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\r\n}\r\n\r\n\r\n",
-      "path": "src/app/globals.css"
     }
   ],
   "tailwind": {},
@@ -37,5 +27,6 @@
       "tabs"
     ],
     "status": "Stable"
-  }
+  },
+  "version": "0.1.0"
 }

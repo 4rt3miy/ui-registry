@@ -1,0 +1,27 @@
+{
+  "name": "theme",
+  "type": "registry:theme",
+  "version": "0.1.0",
+  "files": [
+    {
+      "type": "registry:style",
+      "path": "app/globals.css",
+      "content": ":root {\n  --background: 0 0% 100%;\n  --foreground: 225 16% 12%;\n  --muted: 144 33% 96%;\n  --muted-foreground: 155 12% 36%;\n  --popover: 0 0% 100%;\n  --popover-foreground: 225 16% 12%;\n  --card: 0 0% 100%;\n  --card-foreground: 225 16% 12%;\n  --border: 145 32% 88%;\n  --input: 145 32% 88%;\n  --primary: 147 91% 33%;\n  --primary-foreground: 144 100% 96%;\n  --secondary: 148 46% 90%;\n  --secondary-foreground: 147 40% 20%;\n  --accent: 156 44% 92%;\n  --accent-foreground: 158 32% 24%;\n  --destructive: 0 84% 60%;\n  --destructive-foreground: 210 40% 98%;\n  --ring: 147 91% 33%;\n  --radius: 0.85rem;\n}\n\n.dark {\n  --background: 156 42% 6%;\n  --foreground: 148 45% 92%;\n  --muted: 157 28% 14%;\n  --muted-foreground: 150 22% 70%;\n  --popover: 156 42% 6%;\n  --popover-foreground: 148 45% 92%;\n  --card: 156 42% 6%;\n  --card-foreground: 148 45% 92%;\n  --border: 158 24% 22%;\n  --input: 158 24% 22%;\n  --primary: 147 69% 45%;\n  --primary-foreground: 144 100% 96%;\n  --secondary: 158 30% 20%;\n  --secondary-foreground: 147 45% 92%;\n  --accent: 157 28% 18%;\n  --accent-foreground: 148 45% 92%;\n  --destructive: 0 62.8% 30.6%;\n  --destructive-foreground: 210 40% 98%;\n  --ring: 147 69% 45%;\n}\n\nbody {\n  font-family: var(--font-quicksand), system-ui, -apple-system, sans-serif;\n  font-feature-settings: \"rlig\" 1, \"calt\" 1;\n}\n"
+    },
+    {
+      "type": "registry:component",
+      "path": "lib/fonts.ts",
+      "content": "import { JetBrains_Mono, Quicksand } from \"next/font/google\";\n\nexport const quicksand = Quicksand({\n  subsets: [\"latin\"],\n  weight: [\"400\", \"500\", \"600\", \"700\"],\n  variable: \"--font-quicksand\",\n  display: \"swap\",\n  fallback: [\"system-ui\", \"-apple-system\", \"sans-serif\"],\n});\n\nexport const jetBrainsMono = JetBrains_Mono({\n  subsets: [\"latin\"],\n  weight: [\"400\", \"500\", \"600\", \"700\"],\n  variable: \"--font-jetbrains-mono\",\n  display: \"swap\",\n  fallback: [\"SFMono-Regular\", \"Menlo\", \"monospace\"],\n});\n"
+    }
+  ],
+  "meta": {
+    "displayName": "Default theme",
+    "description": "Global styles, color tokens, and font setup for zeroh UI components.",
+    "status": "Stable",
+    "tags": [
+      "theme",
+      "tokens",
+      "fonts"
+    ]
+  }
+}
