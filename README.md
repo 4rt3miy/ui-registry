@@ -70,9 +70,9 @@ npx shadcn@latest add button --registry @zeroh
 npx shadcn@latest add dialog --registry @zeroh
 ```
 
-The MCP server will enumerate components using the registry indexes emitted by `npm run generate:registry`:
-- Root index: `https://blade-labs.github.io/blade-shadcn-ui-components/registry.json`
-- Folder index (same content): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json`
+The MCP server will enumerate components using the registry manifest emitted by `npm run generate:registry`:
+- Registry manifest (schema-compliant): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json`
+- Legacy flat index (for older clients): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/index.json`
 
 If enumeration seems stale, publish updated registry files (e.g., GitHub Pages), then restart the MCP server in your editor.
 

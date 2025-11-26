@@ -3,6 +3,8 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentsRegistry } from "./components.config";
 
+const REGISTRY_SCHEMA_URL = "https://ui.shadcn.com/schema/registry.json";
+
 async function ensureDirectory(path: string) {
   await mkdir(path, { recursive: true });
 }
@@ -92,17 +94,44 @@ async function generateRegistryFiles() {
     console.log(`Generated ${filepath}`);
   }
 
-  // Emit registry index for MCP consumers: flat array of component objects
+  // Build the registry manifest expected by the latest shadcn CLI schema
+  const pkgJsonPath = resolve(projectRoot, "package.json");
+  let registryName = "ZeroH UI";
+  let registryHomepage = "https://blade-labs.github.io/blade-shadcn-ui-components";
+
+  try {
+    const pkg = JSON.parse(await readFile(pkgJsonPath, "utf-8"));
+    registryName = pkg?.name ?? registryName;
+    registryHomepage = pkg?.homepage ?? registryHomepage;
+  } catch (error) {
+    console.warn(`Warning: Could not read package.json for registry metadata: ${error}`);
+  }
+
+  const registryManifest = {
+    $schema: REGISTRY_SCHEMA_URL,
+    name: registryName,
+    homepage: registryHomepage,
+    items: indexEntries,
+  };
+
+  // Emit both the new manifest (registry.json) and a legacy flat index (index.json) for older clients
+  const registryJson = `${JSON.stringify(registryManifest, null, 2)}\n`;
+  const registryPath = resolve(registryDir, "registry.json");
+  await writeFile(registryPath, registryJson);
+  console.log(`Generated ${registryPath}`);
+
+  const rootRegistryPath = resolve(projectRoot, "registry.json");
+  await writeFile(rootRegistryPath, registryJson);
+  console.log(`Generated ${rootRegistryPath}`);
+
   const indexJson = `${JSON.stringify(indexEntries, null, 2)}\n`;
+  const legacyIndexPath = resolve(registryDir, "index.json");
+  await writeFile(legacyIndexPath, indexJson);
+  console.log(`Generated ${legacyIndexPath}`);
 
-  const indexPath = resolve(registryDir, "registry.json");
-  await writeFile(indexPath, indexJson);
-  console.log(`Generated ${indexPath}`);
-
-  // Also emit a root-level registry.json for hosts expecting the index at site root
-  const rootIndexPath = resolve(projectRoot, "registry.json");
-  await writeFile(rootIndexPath, indexJson);
-  console.log(`Generated ${rootIndexPath}`);
+  const rootLegacyIndexPath = resolve(projectRoot, "index.json");
+  await writeFile(rootLegacyIndexPath, indexJson);
+  console.log(`Generated ${rootLegacyIndexPath}`);
 }
 
 generateRegistryFiles().catch((error) => {
