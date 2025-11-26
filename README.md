@@ -1,43 +1,49 @@
 ## ZeroH UI
 
-ZeroH UI is a custom shadcn/ui design system packaged with:
+ZeroH UI is Blade Labs’ themed shadcn/ui system. It ships three things together:
 
-- A themed component library under `src/components/ui`
-- Registry metadata in `registry/*.json` consumable via shadcn MCP
-- A Next.js docs site for browsing components, tokens, and MCP usage
+- A curated set of shadcn components under `src/components/ui` with Blade styling, tokens, and docs-ready previews.
+- A Next.js docs site (`src/app`) for browsing components, foundations, and MCP how-tos.
+- A shadcn MCP registry (`registry/*.json`) so Cursor/VS Code/Codex users can install components by name.
 
-Use this repository as the single source of truth for your design system, documentation, and registry distribution.
+Use this repo as the single source of truth: design decisions live in the docs, component code lives alongside previews, and the MCP registry is generated from the same config.
 
-## Project structure
+## What’s inside
 
 ```
 src/
-  app/                # Docs site routes (home, components, foundations, mcp)
+  app/                    # Docs routes (home, components, foundations, MCP guide)
   components/
-    ui/               # Themed shadcn primitives
-    sections/         # Docs-specific UI
-    previews/         # Component preview renderers
+    ui/                   # Blade-themed shadcn primitives
+    sections/             # Docs-only sections/layout
+    previews/             # Live preview renderers used on docs + registry
   lib/
-    components.config.ts   # Metadata powering docs + registry generator
-    registry-generator.ts  # Script to emit registry JSON
-registry/             # Generated registry entries
-components.json       # Registry URL mapping (for MCP clients)
-.cursor/.vscode       # MCP client configuration files
+    components.config.ts  # Registry + docs metadata (update when adding components)
+    registry-generator.ts # Emits registry JSON from config
+registry/                 # Generated registry entries for MCP
+components.json           # Example registry mapping for consumers
+.cursor/.vscode           # MCP client configuration
 ```
 
-## Available scripts
+## Prerequisites
 
-- `npm run dev` — start the docs site locally
-- `npm run build` — create a production build
-- `npm run lint` — lint the project
-- `npm run generate:registry` — regenerate `registry/*.json` from `components.config.ts`
+- Node 18+ and npm (Next.js 16 + React 19)
+- Tailwind CLI is bundled; no global install required.
 
-## Using the registry
+## Local development
 
-1. Publish this repository (or ensure the default branch is accessible to consumers).
-2. Provide teammates with the MCP configuration in `/mcp`.
-3. In Cursor (or VS Code) keep the MCP server config in `.cursor/mcp.json`:
+1. Install deps: `npm install`
+2. Run the docs site: `npm run dev` (default `http://localhost:3000`)
+3. Lint: `npm run lint`
+4. Build (for deployment): `npm run build`
+5. Regenerate MCP registry JSON after changing `components.config.ts`: `npm run generate:registry`
 
+## Working with the shadcn MCP registry
+
+ZeroH UI exposes every component through the shadcn MCP protocol so teammates can pull the same Blade-styled primitives directly into their apps.
+
+1) Point your editor at the shadcn MCP server  
+` .cursor/mcp.json ` (Cursor/VS Code/Codex):
 ```json
 {
   "mcpServers": {
@@ -49,8 +55,7 @@ components.json       # Registry URL mapping (for MCP clients)
 }
 ```
 
-4. Consumers add the registry URL to their project `components.json`:
-
+2) Add the registry namespace to your project `components.json`:
 ```json
 {
   "registries": {
@@ -59,13 +64,20 @@ components.json       # Registry URL mapping (for MCP clients)
 }
 ```
 
-Now MCP-enabled editors (Cursor, VS Code, Codex) can browse and install ZeroH UI components by namespace, e.g. `@zeroh/button`.
+3) Install components via MCP (examples):
+```bash
+npx shadcn@latest add button --registry @zeroh
+npx shadcn@latest add dialog --registry @zeroh
+```
 
-### Registry index location (MCP enumeration)
+The MCP server will enumerate components using the registry indexes emitted by `npm run generate:registry`:
+- Root index: `https://blade-labs.github.io/blade-shadcn-ui-components/registry.json`
+- Folder index (same content): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json`
 
-The registry generator emits two index files to satisfy shadcn MCP expectations:
+If enumeration seems stale, publish updated registry files (e.g., GitHub Pages), then restart the MCP server in your editor.
 
-- `https://blade-labs.github.io/blade-shadcn-ui-components/registry.json` (root-level, flat array of component entries)
-- `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json` (same content under the `registry/` folder)
+## Extending the design system
 
-Most MCP clients look for the root index. Make sure your published site serves the root `registry.json`, then restart the shadcn MCP server so it enumerates `@zeroh` correctly.
+- Add or edit components in `src/components/ui`, then update metadata in `src/lib/components.config.ts`.
+- Regenerate registry artifacts with `npm run generate:registry` and commit both code + `registry/*.json`.
+- Use the docs site to validate previews and usage notes before publishing.
