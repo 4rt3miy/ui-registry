@@ -1,21 +1,16 @@
 
 > @bladelabs/ui@1.0.8 dev
-> next dev --webpack --port 3001
+> next dev --webpack
 
    ▲ Next.js 16.0.1 (webpack)
-   - Local:        http://localhost:3001
-   - Network:      http://192.168.1.9:3001
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.9:3000
 
  ✓ Starting...
- ✓ Ready in 1190ms
- GET / 200 in 1964ms (compile: 1599ms, render: 365ms)
- GET /components 200 in 740ms (compile: 644ms, render: 96ms)
- GET /components 200 in 67ms (compile: 5ms, render: 62ms)
- GET /components 200 in 382ms (compile: 28ms, render: 353ms)
- GET / 200 in 69ms (compile: 14ms, render: 56ms)
- GET /components 200 in 64ms (compile: 2ms, render: 62ms)
- GET /components/button 200 in 2.5s (compile: 2.5s, render: 32ms)
- GET /components/button 200 in 30ms (compile: 8ms, render: 22ms)
- GET /components 200 in 644ms (compile: 24ms, render: 619ms)
- GET /components/button 200 in 28ms (compile: 4ms, render: 24ms)
- GET /components 200 in 187ms (compile: 6ms, render: 181ms)
+ ✓ Ready in 1502ms
+ GET / 200 in 1087ms (compile: 920ms, render: 167ms)
+ GET /components 200 in 1477ms (compile: 1239ms, render: 238ms)
+ GET /components 200 in 165ms (compile: 5ms, render: 161ms)
+ GET /components 200 in 123ms (compile: 3ms, render: 120ms)
+ GET /components 200 in 71ms (compile: 3ms, render: 68ms)
+ GET /components/badge 200 in 2.2s (compile: 2.2s, render: 62ms)
