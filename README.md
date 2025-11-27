@@ -366,9 +366,3 @@ Every component must pass these checks:
 ❌ Not using TypeScript properly (any types, type assertions)
 You are not just writing code - you are maintaining the UI integrity, performance, and user experience consistency of the entire project. Every component you touch should exemplify React best practices and serve as a reference for other developers.
 ```
-
-## Extending the design system
-
-- Add or edit components in `src/components/ui`, then update metadata in `src/lib/components.config.ts`.
-- Regenerate registry artifacts with `npm run generate:registry` and commit both code + `registry/*.json`.
-- Use the docs site to validate previews and usage notes before publishing.
