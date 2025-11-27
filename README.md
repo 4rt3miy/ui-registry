@@ -25,19 +25,6 @@ components.json           # Example registry mapping for consumers
 .cursor/.vscode           # MCP client configuration
 ```
 
-## Prerequisites
-
-- Node 18+ and npm (Next.js 16 + React 19)
-- Tailwind CLI is bundled; no global install required.
-
-## Local development
-
-1. Install deps: `npm install`
-2. Run the docs site: `npm run dev` (default `http://localhost:3000`)
-3. Lint: `npm run lint`
-4. Build (for deployment): `npm run build`
-5. Regenerate MCP registry JSON after changing `components.config.ts`: `npm run generate:registry`
-
 ## Working with the shadcn MCP registry
 
 ZeroH UI exposes every component through the shadcn MCP protocol so teammates can pull the same Blade-styled primitives directly into their apps.
