@@ -8,7 +8,18 @@ ZeroH UI is Blade Labs’ themed shadcn/ui system. It ships three things togethe
 
 Use this repo as the single source of truth: design decisions live in the docs, component code lives alongside previews, and the MCP registry is generated from the same config.
 
-## What’s inside
+## Quickstart (local docs)
+
+- Prereqs: Node 18+ (Next.js 16 / React 19), npm.
+- Install deps: `npm install`
+- Run the docs site: `npm run dev` (Next.js with webpack) then open the shown URL.
+- Lint: `npm run lint`
+
+## Testing & quality
+
+- Only linting is defined today (`npm run lint`). There are no automated tests; run the docs locally to validate UI and registry previews.
+
+## What's inside
 
 ```
 src/
@@ -81,6 +92,20 @@ Fonts: components expect the Quicksand font variable. Import `quicksand` from `s
 The MCP server will enumerate components using the registry manifest emitted by `npm run generate:registry`:
 - Registry manifest (schema-compliant): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json`
 - Legacy flat index (for older clients): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/index.json`
+
+## Publish/refresh the registry
+
+1) Build & lint: `npm run lint` (optional but recommended), then `npm run generate:registry`.
+2) Commit the updated `registry/*.json` along with any component/config changes.
+3) Push to the `blade-shadcn-ui-components` repo; ensure GitHub Pages publishes the new registry files (used by MCP).
+4) If enumeration looks stale, restart your MCP client or clear its cache so it reloads `registry.json`.
+
+## Troubleshooting (MCP & theming)
+
+- Missing ZeroH styling: confirm `src/styles/zeroh-theme.css` is imported into your globals and `var(--font-quicksand)` is available via `src/lib/fonts.ts`.
+- Registry install fails: verify `components.json` includes the `@zeroh` registry pointing at `https://blade-labs.github.io/blade-shadcn-ui-components/registry/{name}.json`.
+- Stale component list: run `npm run generate:registry`, publish, then restart the MCP server/client.
+- Icons/fonts issues: ensure the Quicksand font is loaded in your app and the lucide icons dependency is installed (already included here).
 
 ## One-shot prompt (use shadcn with ZeroH layer)
 
