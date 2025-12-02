@@ -1,0 +1,32 @@
+{
+  "name": "resizable",
+  "type": "registry:component",
+  "registryDependencies": [
+    "react-resizable-panels"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport {\n  PanelGroup as PanelGroupPrimitive,\n  type PanelGroupProps as PanelGroupPrimitiveProps,\n  type ImperativePanelGroupHandle,\n  Panel as PanelPrimitive,\n  type PanelProps as PanelPrimitiveProps,\n  PanelResizeHandle as PanelResizeHandlePrimitive,\n  type PanelResizeHandleProps as PanelResizeHandlePrimitiveProps,\n} from \"react-resizable-panels\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst ResizablePanel = ({ className, ...props }: PanelPrimitiveProps) => (\n  <PanelPrimitive className={cn(className)} {...props} />\n);\nResizablePanel.displayName = \"ResizablePanel\";\n\nconst ResizablePanelGroup = React.forwardRef<ImperativePanelGroupHandle, PanelGroupPrimitiveProps>(\n  ({ className, ...props }, ref) => (\n    <PanelGroupPrimitive ref={ref} className={cn(\"flex h-full w-full\", className)} {...props} />\n  )\n);\nResizablePanelGroup.displayName = \"ResizablePanelGroup\";\n\nconst ResizableHandle = ({ className, ...props }: PanelResizeHandlePrimitiveProps) => (\n  <PanelResizeHandlePrimitive\n    className={cn(\n      \"relative flex w-px items-center justify-center bg-border after:absolute after:inset-0 after:-mx-0.5 after:w-1 after:bg-border after:opacity-0 after:transition hover:after:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n      className\n    )}\n    {...props}\n  />\n);\n\nexport { ResizablePanelGroup, ResizablePanel, ResizableHandle };\n",
+      "path": "components/ui/resizable.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Resizable",
+    "description": "Resizable panel group for split layouts.",
+    "category": "Layout",
+    "tags": [
+      "split",
+      "panels",
+      "resize"
+    ],
+    "status": "Stable"
+  },
+  "version": "0.1.0"
+}

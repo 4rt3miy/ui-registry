@@ -1,0 +1,32 @@
+{
+  "name": "breadcrumb",
+  "type": "registry:component",
+  "registryDependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { Slash } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nconst Breadcrumb = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRef<\"nav\">>(\n  ({ className, ...props }, ref) => (\n    <nav ref={ref} aria-label=\"breadcrumb\" className={cn(\"flex items-center text-sm text-muted-foreground\", className)} {...props} />\n  )\n);\nBreadcrumb.displayName = \"Breadcrumb\";\n\nconst BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWithoutRef<\"ol\">>(\n  ({ className, ...props }, ref) => <ol ref={ref} className={cn(\"flex items-center gap-1\", className)} {...props} />\n);\nBreadcrumbList.displayName = \"BreadcrumbList\";\n\nconst BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<\"li\">>(\n  ({ className, ...props }, ref) => <li ref={ref} className={cn(\"flex items-center gap-1\", className)} {...props} />\n);\nBreadcrumbItem.displayName = \"BreadcrumbItem\";\n\nconst BreadcrumbLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<\"a\">>(\n  ({ className, ...props }, ref) => <a ref={ref} className={cn(\"hover:text-foreground\", className)} {...props} />\n);\nBreadcrumbLink.displayName = \"BreadcrumbLink\";\n\nconst BreadcrumbSeparator = ({ className, children, ...props }: React.ComponentPropsWithoutRef<\"span\">) => (\n  <span role=\"presentation\" className={cn(\"inline-flex\", className)} {...props}>\n    {children ?? <Slash className=\"h-4 w-4\" />}\n  </span>\n);\nBreadcrumbSeparator.displayName = \"BreadcrumbSeparator\";\n\nconst BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<\"span\">>(\n  ({ className, ...props }, ref) => <span ref={ref} aria-current=\"page\" className={cn(\"font-medium text-foreground\", className)} {...props} />\n);\nBreadcrumbPage.displayName = \"BreadcrumbPage\";\n\nexport { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage };\n",
+      "path": "components/ui/breadcrumb.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n\r\n",
+      "path": "lib/utils.ts"
+    }
+  ],
+  "tailwind": {},
+  "meta": {
+    "displayName": "Breadcrumb",
+    "description": "Navigation breadcrumbs to show page hierarchy.",
+    "category": "Navigation",
+    "tags": [
+      "navigation",
+      "path",
+      "hierarchy"
+    ],
+    "status": "Stable"
+  },
+  "version": "0.1.0"
+}

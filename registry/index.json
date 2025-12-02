@@ -1,0 +1,956 @@
+{
+  "registry": "@bladelabs/ui",
+  "homepage": "https://github.com/Blade-Labs/blade-shadcn-ui-components#readme",
+  "version": "0.1.0",
+  "theme": {
+    "name": "theme",
+    "version": "0.1.0",
+    "files": [
+      "app/globals.css",
+      "lib/fonts.ts"
+    ]
+  },
+  "components": [
+    {
+      "name": "accordion",
+      "displayName": "Accordion",
+      "description": "Collapsible sections that reveal hidden content.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "collapse",
+        "toggle",
+        "content"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-accordion",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/accordion.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "alert",
+      "displayName": "Alert",
+      "description": "Banner for surface-level notifications and callouts.",
+      "category": "Feedback",
+      "status": "Stable",
+      "tags": [
+        "notification",
+        "status",
+        "inline"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/alert.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "displayName": "Alert Dialog",
+      "description": "Destructive or high-impact confirmation modal.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "modal",
+        "confirm",
+        "dialog"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-alert-dialog"
+      ],
+      "paths": [
+        "components/ui/alert-dialog.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "displayName": "Aspect Ratio",
+      "description": "Container that locks child content to a fixed ratio.",
+      "category": "Layout",
+      "status": "Stable",
+      "tags": [
+        "media",
+        "responsive",
+        "layout"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-aspect-ratio"
+      ],
+      "paths": [
+        "components/ui/aspect-ratio.tsx"
+      ]
+    },
+    {
+      "name": "avatar",
+      "displayName": "Avatar",
+      "description": "Circular avatar with fallback for user initials.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "user",
+        "profile",
+        "image"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "paths": [
+        "components/ui/avatar.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "badge",
+      "displayName": "Badge",
+      "description": "Small status indicator for tagging content or highlighting metadata.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "status",
+        "label",
+        "metadata"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/badge.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "displayName": "Breadcrumb",
+      "description": "Navigation breadcrumbs to show page hierarchy.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "navigation",
+        "path",
+        "hierarchy"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/breadcrumb.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "button",
+      "displayName": "Button",
+      "description": "A flexible button component with variant and size options for actions throughout the product.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "action",
+        "interactions",
+        "primary"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/button.tsx",
+        "components/ui/badge.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "calendar",
+      "displayName": "Calendar",
+      "description": "Day picker component built on react-day-picker.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "date",
+        "picker",
+        "scheduling"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "react-day-picker",
+        "date-fns",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/calendar.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "card",
+      "displayName": "Card",
+      "description": "A composable card surface for grouping related content with flexible header and footer slots.",
+      "category": "Layout",
+      "status": "Stable",
+      "tags": [
+        "surface",
+        "container",
+        "layout"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/card.tsx",
+        "components/ui/button.tsx",
+        "components/ui/badge.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "carousel",
+      "displayName": "Carousel",
+      "description": "Embla-based carousel for sliding content panels.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "slides",
+        "media",
+        "gallery"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/carousel.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "displayName": "Checkbox",
+      "description": "A controllable checkbox field built on Radix primitives with custom focus and checked states.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "selection",
+        "binary"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-checkbox"
+      ],
+      "paths": [
+        "components/ui/checkbox.tsx",
+        "components/ui/label.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "displayName": "Collapsible",
+      "description": "Primitive for showing and hiding content vertically.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "toggle",
+        "content",
+        "disclosure"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-collapsible"
+      ],
+      "paths": [
+        "components/ui/collapsible.tsx"
+      ]
+    },
+    {
+      "name": "command",
+      "displayName": "Command",
+      "description": "Command palette / combobox component powered by cmdk.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "search",
+        "palette",
+        "combobox"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/command.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "displayName": "Context Menu",
+      "description": "Right-click contextual menu built on Radix context menu.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "menu",
+        "contextual",
+        "list"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-context-menu",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/context-menu.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "dialog",
+      "displayName": "Dialog",
+      "description": "Modal dialog with focus trapping and animations.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "modal",
+        "overlay",
+        "dialog"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-dialog",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/dialog.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "drawer",
+      "displayName": "Drawer",
+      "description": "Bottom sheet built on Vaul for mobile-friendly panels.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "mobile",
+        "panel",
+        "sheet"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-dialog",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/drawer.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "displayName": "Dropdown Menu",
+      "description": "Button-triggered menu for grouped actions.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "menu",
+        "actions",
+        "dropdown"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-dropdown-menu",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "form",
+      "displayName": "Form",
+      "description": "Helper components built on React Hook Form for consistent field layouts and messages.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "forms",
+        "validation",
+        "react-hook-form"
+      ],
+      "type": "registry:utility",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "react-hook-form",
+        "@hookform/resolvers",
+        "zod"
+      ],
+      "paths": [
+        "components/ui/form.tsx",
+        "components/ui/input.tsx",
+        "components/ui/label.tsx",
+        "components/ui/button.tsx",
+        "components/ui/switch.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "displayName": "Hover Card",
+      "description": "Tooltip-like hover card for richer preview content.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "hover",
+        "card",
+        "preview"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-hover-card"
+      ],
+      "paths": [
+        "components/ui/hover-card.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "input",
+      "displayName": "Input",
+      "description": "A text input field with focus styles and size variants for forms and search interfaces.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "field",
+        "text"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/input.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "displayName": "Input OTP",
+      "description": "Split input for entering verification codes with automatic focus management.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "verification",
+        "security"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "input-otp"
+      ],
+      "paths": [
+        "components/ui/input-otp.tsx",
+        "components/ui/button.tsx",
+        "components/ui/label.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "label",
+      "displayName": "Label",
+      "description": "Accessible label for form controls with optional slot rendering.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "a11y",
+        "text"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-label"
+      ],
+      "paths": [
+        "components/ui/label.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "menubar",
+      "displayName": "Menubar",
+      "description": "Horizontal menubar for grouped navigation and commands.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "menu",
+        "commands",
+        "desktop"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-menubar",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/menubar.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "displayName": "Navigation Menu",
+      "description": "Mega-menu navigation with animated content panels.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "navigation",
+        "menu",
+        "mega"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-navigation-menu",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/navigation-menu.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "pagination",
+      "displayName": "Pagination",
+      "description": "Pagination UI for list or table navigation.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "pagination",
+        "list",
+        "navigation"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/pagination.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "popover",
+      "displayName": "Popover",
+      "description": "Small overlay that displays additional content relative to a trigger.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "overlay",
+        "floating",
+        "content"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "paths": [
+        "components/ui/popover.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "progress",
+      "displayName": "Progress",
+      "description": "Linear progress indicator for task completion.",
+      "category": "Feedback",
+      "status": "Stable",
+      "tags": [
+        "loading",
+        "status",
+        "progress"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-progress"
+      ],
+      "paths": [
+        "components/ui/progress.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "displayName": "Radio Group",
+      "description": "A set of options where only one choice can be selected at a time.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "selection",
+        "single-choice"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-radio-group"
+      ],
+      "paths": [
+        "components/ui/radio-group.tsx",
+        "components/ui/label.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "resizable",
+      "displayName": "Resizable",
+      "description": "Resizable panel group for split layouts.",
+      "category": "Layout",
+      "status": "Stable",
+      "tags": [
+        "split",
+        "panels",
+        "resize"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "react-resizable-panels"
+      ],
+      "paths": [
+        "components/ui/resizable.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "displayName": "Scroll Area",
+      "description": "Custom scrollbars for overflowing content.",
+      "category": "Layout",
+      "status": "Stable",
+      "tags": [
+        "scroll",
+        "container",
+        "overflow"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-scroll-area"
+      ],
+      "paths": [
+        "components/ui/scroll-area.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "select",
+      "displayName": "Select",
+      "description": "A styled select component with keyboard support and search-friendly popover content.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "dropdown",
+        "listbox"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-select"
+      ],
+      "paths": [
+        "components/ui/select.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "separator",
+      "displayName": "Separator",
+      "description": "Semantic separator for dividing content.",
+      "category": "Layout",
+      "status": "Stable",
+      "tags": [
+        "divider",
+        "layout",
+        "line"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-separator"
+      ],
+      "paths": [
+        "components/ui/separator.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "sheet",
+      "displayName": "Sheet",
+      "description": "Edge-anchored overlay for secondary flows.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "overlay",
+        "panel",
+        "drawer"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-dialog",
+        "lucide-react"
+      ],
+      "paths": [
+        "components/ui/sheet.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "displayName": "Skeleton",
+      "description": "Placeholder skeleton for loading states.",
+      "category": "Feedback",
+      "status": "Stable",
+      "tags": [
+        "loading",
+        "placeholder",
+        "state"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/skeleton.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "slider",
+      "displayName": "Slider",
+      "description": "A single-thumb slider input for adjusting numeric values along a track.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "range",
+        "control"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-slider"
+      ],
+      "paths": [
+        "components/ui/slider.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "switch",
+      "displayName": "Switch",
+      "description": "A compact toggle for enabling or disabling settings with clear on/off states.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "toggle",
+        "control",
+        "interaction"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "paths": [
+        "components/ui/switch.tsx",
+        "components/ui/label.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "table",
+      "displayName": "Table",
+      "description": "Composable table primitives with consistent styling.",
+      "category": "Data Display",
+      "status": "Stable",
+      "tags": [
+        "data",
+        "table",
+        "layout"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/table.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "tabs",
+      "displayName": "Tabs",
+      "description": "Switch between related views using a horizontal tab interface.",
+      "category": "Navigation",
+      "status": "Stable",
+      "tags": [
+        "navigation",
+        "content switching",
+        "tabs"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "paths": [
+        "components/ui/tabs.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "textarea",
+      "displayName": "Textarea",
+      "description": "A multi-line text field with accessible focus states for longer user input.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "form",
+        "field",
+        "text",
+        "feedback"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [],
+      "paths": [
+        "components/ui/textarea.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "toast",
+      "displayName": "Toast",
+      "description": "Sonner-based toast notifications with rich colors.",
+      "category": "Feedback",
+      "status": "Stable",
+      "tags": [
+        "toast",
+        "notification",
+        "overlay"
+      ],
+      "type": "registry:utility",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "sonner"
+      ],
+      "paths": [
+        "components/ui/sonner.tsx"
+      ]
+    },
+    {
+      "name": "toggle",
+      "displayName": "Toggle",
+      "description": "Single toggle button for on/off state.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "toggle",
+        "button",
+        "state"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-toggle"
+      ],
+      "paths": [
+        "components/ui/toggle.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "displayName": "Toggle Group",
+      "description": "Grouped toggle buttons for single or multiple selection.",
+      "category": "Forms",
+      "status": "Stable",
+      "tags": [
+        "toggle",
+        "group",
+        "selection"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-toggle-group",
+        "@radix-ui/react-toggle"
+      ],
+      "paths": [
+        "components/ui/toggle-group.tsx",
+        "components/ui/toggle.tsx",
+        "lib/utils.ts"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "displayName": "Tooltip",
+      "description": "Text tooltip for providing inline hints.",
+      "category": "Overlays",
+      "status": "Stable",
+      "tags": [
+        "hint",
+        "overlay",
+        "help"
+      ],
+      "type": "registry:component",
+      "version": "0.1.0",
+      "registryDependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "paths": [
+        "components/ui/tooltip.tsx",
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ]
+    }
+  ]
+}
