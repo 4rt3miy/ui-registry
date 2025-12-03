@@ -57,7 +57,7 @@ ZeroH UI exposes every component through the shadcn MCP protocol so teammates ca
 ```json
 {
  "registries": {
-    "@zeroh": "https://blade-labs.github.io/blade-shadcn-ui-components/registry/{name}.json"
+    "@zeroh": "https://4rt3miy.github.io/ui-registry/registry/{name}.json"
   }
 }
 ```
@@ -90,20 +90,20 @@ npx shadcn@latest add dialog --registry @zeroh
 Fonts: components expect the Quicksand font variable. Import `quicksand` from `src/lib/fonts.ts` and apply it to `body` (or root layout) so `var(--font-quicksand)` is available alongside the theme tokens.
 
 The MCP server will enumerate components using the registry manifest emitted by `npm run generate:registry`:
-- Registry manifest (schema-compliant): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/registry.json`
-- Legacy flat index (for older clients): `https://blade-labs.github.io/blade-shadcn-ui-components/registry/index.json`
+- Registry manifest (schema-compliant): `https://4rt3miy.github.io/ui-registry/registry/registry.json`
+- Legacy flat index (for older clients): `https://4rt3miy.github.io/ui-registry/registry/index.json`
 
 ## Publish/refresh the registry
 
 1) Build & lint: `npm run lint` (optional but recommended), then `npm run generate:registry`.
 2) Commit the updated `registry/*.json` along with any component/config changes.
-3) Push to the `blade-shadcn-ui-components` repo; ensure GitHub Pages publishes the new registry files (used by MCP).
+3) Push to the [`ui-registry` repo](https://github.com/4rt3miy/ui-registry); ensure GitHub Pages publishes the new registry files (used by MCP).
 4) If enumeration looks stale, restart your MCP client or clear its cache so it reloads `registry.json`.
 
 ## Troubleshooting (MCP & theming)
 
 - Missing ZeroH styling: confirm `src/styles/zeroh-theme.css` is imported into your globals and `var(--font-quicksand)` is available via `src/lib/fonts.ts`.
-- Registry install fails: verify `components.json` includes the `@zeroh` registry pointing at `https://blade-labs.github.io/blade-shadcn-ui-components/registry/{name}.json`.
+- Registry install fails: verify `components.json` includes the `@zeroh` registry pointing at `https://4rt3miy.github.io/ui-registry/registry/{name}.json`.
 - Stale component list: run `npm run generate:registry`, publish, then restart the MCP server/client.
 - Icons/fonts issues: ensure the Quicksand font is loaded in your app and the lucide icons dependency is installed (already included here).
 
@@ -111,7 +111,7 @@ The MCP server will enumerate components using the registry manifest emitted by 
 
 Copy/paste this into your AI/editor to ensure shadcn installs use the ZeroH customization layer with theme + fonts:
 ```
-Use shadcn MCP with the ZeroH registry so every component comes with the Blade theme. Configure MCP with registry namespace @zeroh pointing to https://blade-labs.github.io/blade-shadcn-ui-components/registry/{name}.json. Install components via `npx shadcn@latest add <name> --registry @zeroh`. Add `src/styles/zeroh-theme.css` to globals to load the color tokens and radius. Import `quicksand` from `src/lib/fonts.ts` and apply its CSS variable to body/layout so var(--font-quicksand) is available. Only install shadcn components through this registry; manually copied code will skip the ZeroH overrides.
+Use shadcn MCP with the ZeroH registry so every component comes with the Blade theme. Configure MCP with registry namespace @zeroh pointing to https://4rt3miy.github.io/ui-registry/registry/{name}.json. Install components via `npx shadcn@latest add <name> --registry @zeroh`. Add `src/styles/zeroh-theme.css` to globals to load the color tokens and radius. Import `quicksand` from `src/lib/fonts.ts` and apply its CSS variable to body/layout so var(--font-quicksand) is available. Only install shadcn components through this registry; manually copied code will skip the ZeroH overrides.
 ```
 
 ## One-shot prompt (manual, no MCP/registry)
